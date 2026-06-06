@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhakti Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─── TOKENS ─────────────────────────────── */
+      :root {
+        --white: #ffffff;
+        --cream: #fdf8f2;
+        --cream2: #f5ede0;
+        --beige: #e8d9c4;
+        --beige-line: #d4c0a0;
+
+        --charcoal: #1e1e1e;
+        --gray-dark: #3a3a3a;
+        --gray-mid: #6b6b6b;
+        --gray-light: #9a9a9a;
+        --gray-rule: #e0d8ce;
+
+        --saffron: #c95c00;
+        --saffron-lt: #e06a00;
+        --saffron-pale: #fff0e6;
+        --saffron-bg: #fdf2ea;
+
+        --gold: #b8891a;
+        --gold-lt: #d4a030;
+        --gold-pale: #fdf5e0;
+
+        --maroon: #7a1c1c;
+        --maroon-pale: #fdf0f0;
+
+        --green: #2a5c3f;
+        --green-pale: #edf7f1;
+        --red: #8b1a1a;
+        --red-pale: #fdf0f0;
+
+        --blue: #1a4f7a;
+        --blue-pale: #e8f0f8;
+
+        --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07);
+        --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.09);
+        --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+        --r: 6px;
+      }
+
+      /* ─── RESET ──────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Lato", sans-serif;
+        background: var(--cream);
+        color: var(--charcoal);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      /* ─── TOP STRIPE ─────────────────────────── */
+      .top-stripe {
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          var(--maroon) 0%,
+          var(--saffron) 40%,
+          var(--gold) 70%,
+          var(--maroon) 100%
+        );
+      }
+
+      /* ─── SITE HEADER ────────────────────────── */
+      .site-header {
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-rule);
+        text-align: center;
+        padding: 2.5rem 1.5rem 2rem;
+      }
+      .header-eyebrow {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.75rem;
+      }
+      .site-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5.5vw, 3.4rem);
+        font-weight: 700;
+        color: var(--charcoal);
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+      }
+      .site-title em {
+        font-style: italic;
+        color: var(--saffron);
+      }
+      .site-subtitle {
+        font-size: 1rem;
+        font-weight: 300;
+        color: var(--gray-mid);
+        letter-spacing: 0.03em;
+        margin-bottom: 1.25rem;
+      }
+      .ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .ornament .ln {
+        flex: 1;
+        height: 1px;
+        background: var(--beige-line);
+      }
+      .ornament .diamond {
+        width: 7px;
+        height: 7px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        flex-shrink: 0;
+      }
+      .ornament .dot {
+        width: 4px;
+        height: 4px;
+        background: var(--beige-line);
+        transform: rotate(45deg);
+        flex-shrink: 0;
+      }
+
+      /* ─── MAIN ───────────────────────────────── */
+      .app {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 5rem;
+      }
+
+      .section-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--saffron);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .section-label::before {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 2px;
+        background: var(--saffron);
+        flex-shrink: 0;
+      }
+
+      /* ─── CARD ───────────────────────────────── */
+      .card {
+        background: var(--white);
+        border: 1px solid var(--gray-rule);
+        border-radius: var(--r);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        position: relative;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--saffron), var(--gold-lt));
+      }
+
+      /* ─── HOME SCREEN ────────────────────────── */
+      #screen-home {
+        animation: fadeUp 0.5s ease both;
+      }
+      .home-card {
+        padding: 2.5rem 2.5rem 2rem;
+      }
+      .home-intro-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--gray-dark);
+        line-height: 1.8;
+        border-left: 3px solid var(--saffron);
+        padding: 0.75rem 1.25rem;
+        background: var(--saffron-pale);
+        border-radius: 0 var(--r) var(--r) 0;
+        margin: 1.25rem 0 2rem;
+      }
+
+      /* quiz topic cards */
+      .topic-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .topic-btn {
+        background: var(--cream);
+        border: 1.5px solid var(--beige-line);
+        border-radius: var(--r);
+        padding: 1.75rem 1.25rem;
+        cursor: pointer;
+        text-align: center;
+        font-family: inherit;
+        transition:
+          border-color 0.18s,
+          box-shadow 0.18s,
+          transform 0.18s,
+          background 0.18s;
+        position: relative;
+        overflow: hidden;
+      }
+      .topic-btn:hover {
+        border-color: var(--saffron);
+        background: var(--saffron-bg);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+      }
+      .topic-btn:active {
+        transform: translateY(0);
+      }
+      .topic-btn.krishna {
+        border-top: 3px solid var(--blue);
+      }
+      .topic-btn.ramayan {
+        border-top: 3px solid var(--saffron);
+      }
+      .topic-btn.balaji {
+        border-top: 3px solid var(--gold);
+      }
+
+      .topic-icon {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.75rem;
+      }
+      .topic-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--charcoal);
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+      .topic-desc {
+        font-size: 0.82rem;
+        font-weight: 300;
+        color: var(--gray-mid);
+        line-height: 1.5;
+        display: block;
+        margin-bottom: 0.85rem;
+      }
+      .topic-tag {
+        display: inline-block;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.22rem 0.65rem;
+        border-radius: 20px;
+      }
+      .topic-btn.krishna .topic-tag {
+        background: var(--blue-pale);
+        border: 1px solid var(--blue);
+        color: var(--blue);
+      }
+      .topic-btn.ramayan .topic-tag {
+        background: var(--saffron-pale);
+        border: 1px solid var(--saffron);
+        color: var(--saffron);
+      }
+      .topic-btn.balaji .topic-tag {
+        background: var(--gold-pale);
+        border: 1px solid var(--gold);
+        color: var(--gold);
+      }
+
+      /* ─── DIFFICULTY TOGGLE ──────────────────── */
+      .diff-toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--gray-rule);
+      }
+      .diff-toggle-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gray-mid);
+      }
+      .diff-toggle {
+        display: flex;
+        gap: 0;
+        border: 1.5px solid var(--beige-line);
+        border-radius: var(--r);
+        overflow: hidden;
+      }
+      .diff-opt {
+        padding: 0.45rem 1.1rem;
+        border: none;
+        cursor: pointer;
+        font-family: "Lato", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        background: var(--white);
+        color: var(--gray-mid);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .diff-opt:not(:last-child) {
+        border-right: 1.5px solid var(--beige-line);
+      }
+      .diff-opt:hover {
+        background: var(--saffron-pale);
+        color: var(--saffron);
+      }
+      .diff-opt.active {
+        background: var(--saffron);
+        color: var(--white);
+      }
+
+      /* ─── QUIZ SCREEN ────────────────────────── */
+      #screen-quiz {
+        animation: fadeUp 0.4s ease both;
+      }
+
+      .quiz-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .topic-pill {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.8rem;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+      .topic-pill.krishna {
+        background: var(--blue-pale);
+        border: 1px solid var(--blue);
+        color: var(--blue);
+      }
+      .topic-pill.ramayan {
+        background: var(--saffron-pale);
+        border: 1px solid var(--saffron);
+        color: var(--saffron);
+      }
+      .topic-pill.balaji {
+        background: var(--gold-pale);
+        border: 1px solid var(--gold);
+        color: var(--gold);
+      }
+
+      .diff-pill-quiz {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.22rem 0.65rem;
+        border-radius: 20px;
+      }
+      .diff-pill-quiz.simple {
+        background: var(--green-pale);
+        border: 1px solid var(--green);
+        color: var(--green);
+      }
+      .diff-pill-quiz.medium {
+        background: var(--gold-pale);
+        border: 1px solid var(--gold);
+        color: var(--gold);
+      }
+
+      .score-display {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--charcoal);
+      }
+      .score-display em {
+        font-style: normal;
+        color: var(--saffron);
+      }
+
+      /* progress */
+      .progress-track {
+        background: var(--cream2);
+        height: 5px;
+        border-radius: 3px;
+        margin-bottom: 1.25rem;
+        overflow: visible;
+        position: relative;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--saffron), var(--gold-lt));
+        border-radius: 3px;
+        transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+      }
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 9px;
+        height: 9px;
+        background: var(--saffron);
+        border-radius: 50%;
+        border: 2px solid var(--white);
+        box-shadow: 0 0 0 1px var(--saffron);
+      }
+
+      /* question */
+      .q-card {
+        padding: 2.25rem 2.25rem 1.75rem;
+      }
+      .q-counter {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gray-light);
+        display: block;
+        margin-bottom: 1rem;
+      }
+      .q-text {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+        font-weight: 600;
+        color: var(--charcoal);
+        line-height: 1.55;
+        margin-bottom: 1.75rem;
+      }
+
+      /* options */
+      .opts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+        margin-bottom: 1.25rem;
+      }
+      .opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+        background: var(--cream);
+        border: 1.5px solid var(--beige-line);
+        border-radius: var(--r);
+        cursor: pointer;
+        font-family: "Lato", sans-serif;
+        font-size: 0.94rem;
+        color: var(--gray-dark);
+        text-align: left;
+        line-height: 1.4;
+        transition:
+          border-color 0.15s,
+          background 0.15s,
+          box-shadow 0.15s,
+          transform 0.15s;
+      }
+      .opt:not(:disabled):hover {
+        border-color: var(--saffron);
+        background: var(--saffron-bg);
+        box-shadow: inset 3px 0 0 var(--saffron);
+        transform: translateX(2px);
+      }
+      .opt:disabled {
+        cursor: default;
+        transform: none !important;
+      }
+      .opt-key {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--beige-line);
+        min-width: 1rem;
+        flex-shrink: 0;
+        padding-top: 0.1rem;
+        transition: color 0.15s;
+      }
+      .opt:not(:disabled):hover .opt-key {
+        color: var(--saffron);
+      }
+      .opt.correct {
+        background: var(--green-pale);
+        border-color: var(--green);
+        box-shadow: inset 3px 0 0 var(--green);
+        color: var(--charcoal);
+      }
+      .opt.correct .opt-key {
+        color: var(--green);
+      }
+      .opt.wrong {
+        background: var(--red-pale);
+        border-color: var(--red);
+        box-shadow: inset 3px 0 0 var(--red);
+      }
+      .opt.wrong .opt-key {
+        color: var(--red);
+      }
+
+      /* result reveal */
+      .result-panel {
+        display: none;
+        border-top: 1px solid var(--gray-rule);
+        padding-top: 1.5rem;
+        margin-top: 0.25rem;
+        animation: fadeUp 0.35s ease both;
+      }
+      .result-panel.show {
+        display: block;
+      }
+      .result-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .result-badge.correct {
+        background: var(--green-pale);
+        border: 1px solid var(--green);
+        color: var(--green);
+      }
+      .result-badge.wrong {
+        background: var(--red-pale);
+        border: 1px solid var(--red);
+        color: var(--red);
+      }
+      .result-exp {
+        font-size: 0.95rem;
+        color: var(--gray-dark);
+        line-height: 1.75;
+        background: var(--cream);
+        border-left: 3px solid var(--gold);
+        padding: 0.75rem 1rem;
+        border-radius: 0 var(--r) var(--r) 0;
+      }
+
+      /* ─── BUTTONS ────────────────────────────── */
+      .btn-continue {
+        width: 100%;
+        margin-top: 1.5rem;
+        padding: 0.85rem 1.5rem;
+        background: var(--saffron);
+        border: none;
+        border-radius: var(--r);
+        color: var(--white);
+        font-family: "Lato", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.18s,
+          box-shadow 0.18s,
+          transform 0.18s;
+        box-shadow: 0 3px 12px rgba(201, 92, 0, 0.3);
+      }
+      .btn-continue:hover {
+        background: var(--saffron-lt);
+        box-shadow: 0 5px 20px rgba(201, 92, 0, 0.4);
+        transform: translateY(-1px);
+      }
+      .btn-continue:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary {
+        flex: 1;
+        padding: 0.85rem 1rem;
+        background: var(--saffron);
+        border: none;
+        border-radius: var(--r);
+        color: var(--white);
+        font-family: "Lato", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.18s,
+          box-shadow 0.18s,
+          transform 0.18s;
+        box-shadow: 0 3px 12px rgba(201, 92, 0, 0.3);
+        min-width: 120px;
+      }
+      .btn-primary:hover {
+        background: var(--saffron-lt);
+        transform: translateY(-1px);
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-outline {
+        flex: 1;
+        padding: 0.85rem 1rem;
+        background: var(--white);
+        border: 1.5px solid var(--beige-line);
+        border-radius: var(--r);
+        color: var(--gray-dark);
+        font-family: "Lato", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          border-color 0.18s,
+          color 0.18s,
+          background 0.18s;
+        min-width: 120px;
+      }
+      .btn-outline:hover {
+        border-color: var(--saffron);
+        color: var(--saffron);
+        background: var(--saffron-bg);
+      }
+
+      /* ─── RESULTS SCREEN ─────────────────────── */
+      #screen-results {
+        animation: fadeUp 0.5s ease both;
+      }
+      .results-card {
+        padding: 3rem 2.5rem 2.5rem;
+        text-align: center;
+      }
+
+      .trophy {
+        font-size: 3.5rem;
+        display: block;
+        margin-bottom: 1rem;
+        animation: trophyIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+      }
+      @keyframes trophyIn {
+        from {
+          opacity: 0;
+          transform: scale(0.5) rotate(-8deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0);
+        }
+      }
+
+      .rank-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.5rem, 4vw, 2.1rem);
+        font-weight: 700;
+        color: var(--charcoal);
+        margin-bottom: 0.3rem;
+      }
+      .rank-sub {
+        font-size: 0.95rem;
+        font-weight: 300;
+        color: var(--gray-mid);
+        font-style: italic;
+        margin-bottom: 2rem;
+      }
+
+      .score-block {
+        margin-bottom: 2rem;
+      }
+      .score-num {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3.5rem, 10vw, 5.5rem);
+        font-weight: 800;
+        color: var(--saffron);
+        line-height: 1;
+        display: block;
+        animation: countIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+      }
+      @keyframes countIn {
+        from {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .score-of {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gray-light);
+        margin-top: 0.25rem;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--gray-rule);
+        border: 1px solid var(--gray-rule);
+        border-radius: var(--r);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+      .stat-cell {
+        background: var(--cream);
+        padding: 1.1rem 0.5rem;
+        text-align: center;
+      }
+      .stat-val {
+        font-family: "Playfair Display", serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        display: block;
+        line-height: 1;
+        margin-bottom: 0.3rem;
+      }
+      .stat-val.ok {
+        color: var(--green);
+      }
+      .stat-val.err {
+        color: var(--red);
+      }
+      .stat-val.gold {
+        color: var(--saffron);
+      }
+      .stat-lbl {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gray-light);
+      }
+
+      /* ─── SUBMIT FORM ────────────────────────── */
+      .submit-form {
+        text-align: left;
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+        background: var(--cream);
+        border: 1px solid var(--gray-rule);
+        border-radius: var(--r);
+      }
+      .submit-form label {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gray-mid);
+        margin-bottom: 0.35rem;
+      }
+      .submit-form input {
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        border: 1.5px solid var(--beige-line);
+        border-radius: var(--r);
+        font-family: "Lato", sans-serif;
+        font-size: 0.95rem;
+        color: var(--charcoal);
+        background: var(--white);
+        margin-bottom: 1rem;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      .submit-form input:focus {
+        border-color: var(--saffron);
+      }
+      .submit-form input::placeholder {
+        color: var(--gray-light);
+      }
+
+      .submit-msg {
+        text-align: center;
+        font-size: 0.85rem;
+        margin-top: 0.75rem;
+        min-height: 1.5em;
+      }
+      .submit-msg.ok {
+        color: var(--green);
+      }
+      .submit-msg.err {
+        color: var(--red);
+      }
+
+      .results-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+
+      /* ─── ADMIN VIEW ─────────────────────────── */
+      #screen-admin {
+        animation: fadeUp 0.4s ease both;
+      }
+      .admin-card {
+        padding: 2rem;
+      }
+      .admin-card h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--charcoal);
+        margin: 1.5rem 0 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--saffron);
+      }
+      .admin-card h2:first-of-type {
+        margin-top: 0;
+      }
+      .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+        font-size: 0.85rem;
+      }
+      .admin-table th {
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        background: var(--cream2);
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gray-mid);
+        border-bottom: 2px solid var(--beige-line);
+      }
+      .admin-table td {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--gray-rule);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .admin-table tr:hover td {
+        background: var(--saffron-pale);
+      }
+      .admin-table .diff-s {
+        color: var(--green);
+        font-weight: 700;
+        font-size: 0.7rem;
+      }
+      .admin-table .diff-m {
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.7rem;
+      }
+      .admin-table .answer {
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* ─── ANIMATIONS ─────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── FOOTER ─────────────────────────────── */
+      .site-footer {
+        background: var(--white);
+        border-top: 1px solid var(--gray-rule);
+        text-align: center;
+        padding: 1.25rem;
+        font-size: 0.78rem;
+        color: var(--gray-light);
+        margin-top: 2rem;
+      }
+      .site-footer strong {
+        color: var(--saffron);
+        font-weight: 700;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ─── RESPONSIVE ─────────────────────────── */
+      @media (max-width: 680px) {
+        .topic-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .home-card,
+        .q-card,
+        .results-card,
+        .admin-card {
+          padding: 1.5rem 1.25rem;
+        }
+        .opts-grid {
+          grid-template-columns: 1fr;
+        }
+        .results-actions {
+          flex-direction: column;
+        }
+        .score-num {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-stripe"></div>
+
+    <header class="site-header">
+      <div class="header-eyebrow">For Young Devotees</div>
+      <h1 class="site-title"><em>Bhakti</em> Quiz</h1>
+      <p class="site-subtitle">A fun quiz on our beloved deities</p>
+      <div class="ornament">
+        <div class="ln"></div>
+        <div class="dot"></div>
+        <div class="diamond"></div>
+        <div class="dot"></div>
+        <div class="ln"></div>
+      </div>
+    </header>
+
+    <main class="app">
+      <!-- ══ HOME ══ -->
+      <div id="screen-home">
+        <div class="card home-card">
+          <div class="section-label">Choose Your Quiz</div>
+          <div class="home-intro-text">
+            "True knowledge is that which brings us closer to the Divine. Pick a
+            quiz and discover how much you know!"
+          </div>
+          <div class="topic-grid">
+            <button class="topic-btn krishna" onclick="startQuiz('krishna')">
+              <span class="topic-icon">🪈</span>
+              <span class="topic-name">Krishna</span>
+              <span class="topic-desc"
+                >The playful Lord of Vrindavan, his leelas, and the Bhagavad
+                Gita</span
+              >
+              <span class="topic-tag">15 Questions</span>
+            </button>
+            <button class="topic-btn ramayan" onclick="startQuiz('ramayan')">
+              <span class="topic-icon">🏹</span>
+              <span class="topic-name">Ramayan</span>
+              <span class="topic-desc"
+                >The epic journey of Lord Rama, Sita, and Hanuman</span
+              >
+              <span class="topic-tag">15 Questions</span>
+            </button>
+            <button class="topic-btn balaji" onclick="startQuiz('balaji')">
+              <span class="topic-icon">🪷</span>
+              <span class="topic-name">Balaji</span>
+              <span class="topic-desc"
+                >Lord Venkateswara of Tirumala — the Lord of Seven Hills</span
+              >
+              <span class="topic-tag">15 Questions</span>
+            </button>
+          </div>
+
+          <div class="diff-toggle-row">
+            <span class="diff-toggle-label">Difficulty</span>
+            <div class="diff-toggle" id="diff-toggle">
+              <button
+                class="diff-opt active"
+                data-diff="S"
+                onclick="setDifficulty('S')"
+              >
+                Simple
+              </button>
+              <button
+                class="diff-opt"
+                data-diff="M"
+                onclick="setDifficulty('M')"
+              >
+                Medium
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ QUIZ ══ -->
+      <div id="screen-quiz" class="hidden">
+        <div class="quiz-topbar">
+          <span id="topic-pill" class="topic-pill"></span>
+          <span id="diff-pill" class="diff-pill-quiz"></span>
+          <span id="score-display" class="score-display"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="card q-card">
+          <span class="q-counter" id="q-counter"></span>
+          <div class="q-text" id="q-text"></div>
+          <div class="opts-grid" id="opts-grid"></div>
+          <div class="result-panel" id="result-panel">
+            <div class="result-header">
+              <span class="result-badge" id="result-badge"></span>
+            </div>
+            <div class="result-exp" id="result-exp"></div>
+            <button class="btn-continue" id="next-btn" onclick="nextQuestion()">
+              Continue &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ RESULTS ══ -->
+      <div id="screen-results" class="hidden">
+        <div class="card results-card">
+          <div
+            class="section-label"
+            style="justify-content: center; margin-bottom: 1.5rem"
+          >
+            Your Result
+          </div>
+          <span class="trophy" id="trophy"></span>
+          <div class="rank-title" id="rank-title"></div>
+          <div class="rank-sub" id="rank-sub"></div>
+          <div class="score-block">
+            <span class="score-num" id="score-num"></span>
+            <div class="score-of" id="score-of"></div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-cell">
+              <span class="stat-val ok" id="stat-correct"></span
+              ><span class="stat-lbl">Correct</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-val err" id="stat-wrong"></span
+              ><span class="stat-lbl">Wrong</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-val gold" id="stat-pct"></span
+              ><span class="stat-lbl">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="ornament" style="margin-bottom: 1.25rem">
+            <div class="ln"></div>
+            <div class="dot"></div>
+            <div class="diamond"></div>
+            <div class="dot"></div>
+            <div class="ln"></div>
+          </div>
+
+          <div class="submit-form" id="submit-form">
+            <label for="inp-name">Your Name</label>
+            <input
+              type="text"
+              id="inp-name"
+              placeholder="Enter your name"
+              required
+            />
+            <label for="inp-email">Parent's Email</label>
+            <input
+              type="email"
+              id="inp-email"
+              placeholder="parent@example.com"
+              required
+            />
+            <button
+              class="btn-primary"
+              style="width: 100%"
+              id="submit-btn"
+              onclick="submitResult()"
+            >
+              Submit My Score
+            </button>
+            <div class="submit-msg" id="submit-msg"></div>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn-primary" id="replay-btn" onclick="playAgain()">
+              Play Again (Next 5)
+            </button>
+            <button class="btn-outline" onclick="goHome()">
+              Choose Another Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ADMIN (hidden, #admin) ══ -->
+      <div id="screen-admin" class="hidden">
+        <div class="card admin-card" id="admin-content"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <strong>Bhakti Quiz</strong> &middot; For families &amp; young devotees
+    </footer>
+
+    <script>
+      /* ═══════════════════════════════════════════
+   QUESTION BANKS
+═══════════════════════════════════════════ */
+      const BANKS = {
+        krishna: [
+          // Simple (10)
+          {
+            q: "Where was Lord Krishna born?",
+            opts: ["Vrindavan", "Gokul", "Dwarka", "Mathura"],
+            ans: 3,
+            diff: "S",
+            exp: "Lord Krishna was born in Mathura, in the prison of his uncle Kamsa. He was then secretly taken to Gokul for safety.",
+          },
+          {
+            q: "Who were the birth parents of Lord Krishna?",
+            opts: [
+              "Nanda and Yashoda",
+              "Dasharatha and Kaushalya",
+              "Vasudeva and Devaki",
+              "Shantanu and Ganga",
+            ],
+            ans: 2,
+            diff: "S",
+            exp: "Vasudeva and Devaki were Krishna's birth parents. Nanda and Yashoda were his foster parents who raised him in Gokul.",
+          },
+          {
+            q: "Who is the elder brother of Lord Krishna?",
+            opts: ["Arjuna", "Balarama", "Satyaki", "Uddhava"],
+            ans: 1,
+            diff: "S",
+            exp: "Balarama (also called Balabhadra) is Krishna's elder brother, known for his immense strength and his weapon, the plough.",
+          },
+          {
+            q: "What musical instrument does Lord Krishna play?",
+            opts: ["Veena", "Mridanga", "Sitar", "Flute (Bansuri)"],
+            ans: 3,
+            diff: "S",
+            exp: "Krishna's flute is iconic. Its enchanting melody attracted the gopis, cows, and even the rivers of Vrindavan.",
+          },
+          {
+            q: "Which evil king was Krishna's uncle who wanted to kill him?",
+            opts: ["Jarasandha", "Shishupala", "Ravana", "Kamsa"],
+            ans: 3,
+            diff: "S",
+            exp: "Kamsa was Krishna's maternal uncle. A prophecy said Devaki's eighth child would destroy him, so he tried to kill Krishna.",
+          },
+          {
+            q: "In which village did Krishna grow up as a child?",
+            opts: ["Mathura", "Hastinapura", "Dwarka", "Vrindavan"],
+            ans: 3,
+            diff: "S",
+            exp: "Krishna spent his childhood in Vrindavan (and nearby Gokul), playing with friends, tending cows, and performing divine leelas.",
+          },
+          {
+            q: "What did young Krishna lift on his little finger to protect the villagers from rain?",
+            opts: ["A tree", "A chariot", "Govardhan Hill", "A temple roof"],
+            ans: 2,
+            diff: "S",
+            exp: "Krishna lifted Govardhan Hill for seven days to shelter the people of Vrindavan from Indra's furious rainstorm.",
+          },
+          {
+            q: "Who is the beloved of Lord Krishna, often worshipped together with him?",
+            opts: ["Sita", "Parvati", "Rukmini", "Radha"],
+            ans: 3,
+            diff: "S",
+            exp: "Radha and Krishna are inseparable in worship. Their divine love represents the soul's longing for God.",
+          },
+          {
+            q: "Which great battle did Krishna guide as Arjuna's charioteer?",
+            opts: [
+              "Ramayana War",
+              "Lanka War",
+              "Kurukshetra War",
+              "Kalinga War",
+            ],
+            ans: 2,
+            diff: "S",
+            exp: "Krishna served as Arjuna's charioteer in the Kurukshetra War and delivered the Bhagavad Gita before the battle began.",
+          },
+          {
+            q: "What is the name of the holy scripture Krishna spoke to Arjuna on the battlefield?",
+            opts: ["Ramayana", "Vedas", "Upanishads", "Bhagavad Gita"],
+            ans: 3,
+            diff: "S",
+            exp: "The Bhagavad Gita contains Krishna's teachings on duty, devotion, and the nature of the soul, spoken to Arjuna before the war.",
+          },
+          // Medium (5)
+          {
+            q: "Which serpent did young Krishna dance on to save the people of Vrindavan?",
+            opts: ["Vasuki", "Sheshnag", "Takshaka", "Kaliya"],
+            ans: 3,
+            diff: "M",
+            exp: "The serpent Kaliya had poisoned the Yamuna river. Young Krishna jumped in, danced on Kaliya's hoods, and drove him away.",
+          },
+          {
+            q: "Who was the foster mother who lovingly raised Krishna in Gokul?",
+            opts: ["Devaki", "Kunti", "Rohini", "Yashoda"],
+            ans: 3,
+            diff: "M",
+            exp: "Yashoda, wife of Nanda, raised Krishna as her own son. The bond between Yashoda and Krishna is celebrated as vatsalya bhakti (parental love).",
+          },
+          {
+            q: "Which demon, disguised as a whirlwind, tried to carry baby Krishna away?",
+            opts: ["Bakasura", "Putana", "Aghasura", "Trinavarta"],
+            ans: 3,
+            diff: "M",
+            exp: "The demon Trinavarta came as a fierce whirlwind and carried baby Krishna into the sky, but Krishna made himself so heavy that Trinavarta crashed and died.",
+          },
+          {
+            q: 'What name is given to Krishna meaning "butter thief"?',
+            opts: ["Govinda", "Keshava", "Makhan Chor", "Murlidhar"],
+            ans: 2,
+            diff: "M",
+            exp: '"Makhan Chor" (butter thief) is an affectionate name for child Krishna, who loved stealing freshly churned butter from the gopis.',
+          },
+          {
+            q: "Which childhood friend of Krishna is known for offering him a handful of beaten rice (poha)?",
+            opts: ["Arjuna", "Uddhava", "Balarama", "Sudama"],
+            ans: 3,
+            diff: "M",
+            exp: "Sudama, a poor Brahmin, visited Krishna in Dwarka with a humble gift of beaten rice. Krishna welcomed him with great love and blessed him with wealth.",
+          },
+        ],
+        ramayan: [
+          // Simple (10)
+          {
+            q: "Who is the wife of Lord Rama?",
+            opts: ["Draupadi", "Sita", "Radha", "Parvati"],
+            ans: 1,
+            diff: "S",
+            exp: "Sita is the beloved wife of Lord Rama — celebrated for her devotion, purity, and courage throughout the epic.",
+          },
+          {
+            q: "Who is the loyal monkey companion of Lord Rama?",
+            opts: ["Sugriva", "Angada", "Hanuman", "Jambavan"],
+            ans: 2,
+            diff: "S",
+            exp: "Hanuman is the most devoted companion of Lord Rama. His bravery, wisdom, and strength were pivotal in the rescue of Sita.",
+          },
+          {
+            q: "Who is the main villain in the Ramayana?",
+            opts: ["Indrajit", "Kumbhakarna", "Ravana", "Vibhishana"],
+            ans: 2,
+            diff: "S",
+            exp: "Ravana, the powerful ten-headed demon king of Lanka, abducted Sita and was ultimately slain by Lord Rama.",
+          },
+          {
+            q: "Where was Lord Rama born?",
+            opts: ["Mathura", "Varanasi", "Lanka", "Ayodhya"],
+            ans: 3,
+            diff: "S",
+            exp: "Lord Rama was born in Ayodhya. His birthplace is revered as Ram Janmabhoomi — one of the holiest sites in Hinduism.",
+          },
+          {
+            q: "Who composed the original Ramayana in Sanskrit?",
+            opts: ["Vishwamitra", "Tulsidas", "Rishi Valmiki", "Narada"],
+            ans: 2,
+            diff: "S",
+            exp: "Rishi Valmiki composed the original Ramayana in Sanskrit. He is revered as the Adi Kavi (first poet).",
+          },
+          {
+            q: "What was the name of Lord Rama's father?",
+            opts: ["Janak", "Vishwamitra", "Dasharatha", "Vasishtha"],
+            ans: 2,
+            diff: "S",
+            exp: "King Dasharatha was Lord Rama's father and the noble king of Ayodhya.",
+          },
+          {
+            q: "Which bird tried to stop Ravana from abducting Sita?",
+            opts: ["Garuda", "Sampati", "Shyen", "Jatayu"],
+            ans: 3,
+            diff: "S",
+            exp: "Jatayu, the noble eagle, fought valiantly against Ravana to protect Sita. Though mortally wounded, he informed Rama of the abduction.",
+          },
+          {
+            q: "How many sons did Rama and Sita have?",
+            opts: ["1", "3", "4", "2"],
+            ans: 3,
+            diff: "S",
+            exp: "Rama and Sita had two sons — Luv and Kush. They were raised in Sage Valmiki's ashram.",
+          },
+          {
+            q: "Which brother accompanied Rama throughout his 14-year exile?",
+            opts: ["Bharata", "Shatrughna", "Lakshmana", "Vibhishana"],
+            ans: 2,
+            diff: "S",
+            exp: "Lakshmana chose to accompany Rama and Sita into exile. His dedication made him Rama's most trusted companion.",
+          },
+          {
+            q: "What did Hanuman give Sita as proof of Rama's love in Ashoka Vatika?",
+            opts: ["Necklace", "Bangles", "Anklet", "Ring"],
+            ans: 3,
+            diff: "S",
+            exp: "Hanuman gave Sita Rama's ring as a token of love, proving his identity as Rama's messenger and giving Sita hope.",
+          },
+          // Medium (5)
+          {
+            q: "What demon disguised himself as a golden deer to lure Rama away from Sita?",
+            opts: ["Subahu", "Khara", "Dushana", "Maricha"],
+            ans: 3,
+            diff: "M",
+            exp: "Maricha transformed into a beautiful golden deer to lure Rama away — enabling Ravana to abduct Sita.",
+          },
+          {
+            q: "Which sage performed King Dasharatha's Putra Kameshti Yajna?",
+            opts: ["Gautama", "Vasishtha", "Bharadwaja", "Rishyashringa"],
+            ans: 3,
+            diff: "M",
+            exp: "Rishyashringa performed the yajna that blessed Dasharatha with four sons — Rama, Lakshmana, Bharata, and Shatrughna.",
+          },
+          {
+            q: "Who is the brother of Ravana who joined Rama's side?",
+            opts: ["Indrajit", "Prahastra", "Kumbhakarna", "Vibhishana"],
+            ans: 3,
+            diff: "M",
+            exp: "Vibhishana opposed Ravana's adharmic actions, joined Rama, and played a key role in Lanka's defeat.",
+          },
+          {
+            q: "Which maidservant convinced Queen Kaikeyi to demand Rama's exile?",
+            opts: ["Shurpanakha", "Surasa", "Soorpanakha", "Manthara"],
+            ans: 3,
+            diff: "M",
+            exp: "Manthara manipulated Kaikeyi's fears, convincing her to use her two boons to exile Rama and crown Bharata.",
+          },
+          {
+            q: "Where in Lanka was Sita held captive by Ravana?",
+            opts: [
+              "Neem Vatika",
+              "Banyan Vatika",
+              "Ashoka Vatika",
+              "Peepal Vatika",
+            ],
+            ans: 2,
+            diff: "M",
+            exp: "Sita was held in the Ashoka Vatika garden in Lanka, surrounded by demonesses.",
+          },
+        ],
+        balaji: [
+          // Simple (10)
+          {
+            q: "On which hill does the famous Balaji (Tirupati) temple stand?",
+            opts: [
+              "Govardhan Hill",
+              "Arunachala Hill",
+              "Palani Hill",
+              "Tirumala Hill",
+            ],
+            ans: 3,
+            diff: "S",
+            exp: "The Sri Venkateswara Temple stands atop Tirumala Hill (also called the Seven Hills) in Andhra Pradesh.",
+          },
+          {
+            q: "What is the full name of Lord Balaji as worshipped at Tirupati?",
+            opts: [
+              "Lord Jagannath",
+              "Lord Ranganatha",
+              "Lord Narasimha",
+              "Lord Sri Venkateswara",
+            ],
+            ans: 3,
+            diff: "S",
+            exp: 'Balaji is lovingly called Sri Venkateswara, meaning "the Lord who destroys sins." He is a form of Lord Vishnu.',
+          },
+          {
+            q: "Lord Balaji is a form of which supreme God?",
+            opts: ["Brahma", "Shiva", "Hanuman", "Vishnu"],
+            ans: 3,
+            diff: "S",
+            exp: "Lord Venkateswara (Balaji) is regarded as a form of Lord Vishnu who descended to Tirumala to bless humanity in the Kali Yuga.",
+          },
+          {
+            q: "Who is the consort (wife) of Lord Venkateswara?",
+            opts: ["Radha", "Sita", "Parvati", "Padmavathi"],
+            ans: 3,
+            diff: "S",
+            exp: "Goddess Padmavathi is the divine consort of Lord Venkateswara. Her temple is at Tiruchanoor, near the foot of Tirumala hills.",
+          },
+          {
+            q: "In which Indian state is the Tirupati Balaji temple located?",
+            opts: ["Tamil Nadu", "Telangana", "Karnataka", "Andhra Pradesh"],
+            ans: 3,
+            diff: "S",
+            exp: "The Tirumala Tirupati temple is in Andhra Pradesh. It is the most visited Hindu temple in the world.",
+          },
+          {
+            q: "What do millions of devotees offer (shave off) at Tirupati as a sign of devotion?",
+            opts: ["Flowers", "Gold", "Clothes", "Hair"],
+            ans: 3,
+            diff: "S",
+            exp: "Devotees tonsure (shave) their hair as an offering to Lord Balaji. This act of surrender is considered highly sacred.",
+          },
+          {
+            q: "What is the sacred sweet offering (prasadam) of Tirupati Balaji called?",
+            opts: ["Modak", "Peda", "Pongal", "Laddu"],
+            ans: 3,
+            diff: "S",
+            exp: "The Tirupati Laddu is one of the most famous prasadams in India. It holds a GI (Geographical Indication) tag.",
+          },
+          {
+            q: "How many hills make up Tirumala, where Balaji's temple stands?",
+            opts: ["3", "5", "9", "7"],
+            ans: 3,
+            diff: "S",
+            exp: 'Tirumala consists of seven hills (Saptagiri). Lord Venkateswara is hence also called "Lord of the Seven Hills."',
+          },
+          {
+            q: 'What does the name "Venkateswara" mean?',
+            opts: [
+              "Lord of Wealth",
+              "Lord who destroys sins",
+              "Lord of the Universe",
+              "Lord of Mountains",
+            ],
+            ans: 1,
+            diff: "S",
+            exp: '"Venkata" means "destroyer of sins" and "Iswara" means Lord — together, Lord Venkateswara is the one who destroys the sins of devotees.',
+          },
+          {
+            q: "Which sacred water body is located near the Tirumala temple?",
+            opts: [
+              "Pampa Sarovar",
+              "Pushkarini",
+              "Manasarovar",
+              "Bindu Sarovar",
+            ],
+            ans: 1,
+            diff: "S",
+            exp: "Sri Swami Pushkarini is the sacred tank at Tirumala. Devotees take a holy dip before visiting the temple.",
+          },
+          // Medium (5)
+          {
+            q: "Which goddess is believed to reside on the chest of Lord Venkateswara at Tirumala?",
+            opts: ["Saraswati", "Parvati", "Radha", "Goddess Lakshmi"],
+            ans: 3,
+            diff: "M",
+            exp: 'Goddess Lakshmi is believed to reside on Lord Venkateswara\'s chest, symbolizing that he is Lord Vishnu himself. This is why he is also called Srinivasa ("abode of Sri/Lakshmi").',
+          },
+          {
+            q: "What is the name of the golden tower (vimanam) above the sanctum of Lord Balaji?",
+            opts: [
+              "Kanaka Vimanam",
+              "Suvarna Gopuram",
+              "Ananda Nilayam",
+              "Divya Mandapam",
+            ],
+            ans: 2,
+            diff: "M",
+            exp: 'The golden vimanam above the main sanctum is called Ananda Nilayam, meaning "abode of eternal bliss." It is gold-plated and one of the most iconic features of the temple.',
+          },
+          {
+            q: "What is the grandest annual festival at Tirumala during which the deity is taken in procession?",
+            opts: [
+              "Vaikuntha Ekadashi",
+              "Rathasapthami",
+              "Brahmotsavam",
+              "Ugadi",
+            ],
+            ans: 2,
+            diff: "M",
+            exp: "Brahmotsavam is the grandest annual 9-day festival at Tirumala, during which the deity is adorned with the diamond crown and taken in procession.",
+          },
+          {
+            q: "On which day of the week does Tirumala temple see the largest number of visitors?",
+            opts: ["Monday", "Friday", "Wednesday", "Saturday"],
+            ans: 3,
+            diff: "M",
+            exp: "Saturday is dedicated to Lord Venkateswara (a form of Vishnu/Balaji). The temple sees its heaviest footfall on Saturdays.",
+          },
+          {
+            q: "What is the name of Balaji's sacred gesture — standing with his right hand pointing down?",
+            opts: ["Abhaya Mudra", "Varada Hasta", "Yoga Mudra", "Chin Mudra"],
+            ans: 1,
+            diff: "M",
+            exp: "The Varada Hasta (boon-granting gesture) of Balaji, with his right hand pointing downward, symbolizes that he grants blessings and refuge to all who surrender.",
+          },
+        ],
+      };
+
+      /* topic display metadata */
+      const TOPIC_META = {
+        krishna: { label: "Krishna", icon: "🪈", cls: "krishna" },
+        ramayan: { label: "Ramayan", icon: "🏹", cls: "ramayan" },
+        balaji: { label: "Balaji", icon: "🪷", cls: "balaji" },
+      };
+
+      /* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+      let currentTopic,
+        currentDiff,
+        currentBatch,
+        currentIdx,
+        score,
+        correctCount,
+        wrongCount,
+        answered;
+      let selectedDiff = "S"; /* default Simple */
+      /* Track seen question indices per topic+diff so we don't repeat until exhausted */
+      const seen = {
+        "krishna-S": [],
+        "krishna-M": [],
+        "ramayan-S": [],
+        "ramayan-M": [],
+        "balaji-S": [],
+        "balaji-M": [],
+      };
+
+      /* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function setDifficulty(d) {
+        selectedDiff = d;
+        document.querySelectorAll(".diff-opt").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.diff === d);
+        });
+      }
+
+      function pickBatch(topic, diff) {
+        const bank = BANKS[topic];
+        /* eligible indices: Simple = only S, Medium = S + M (all) */
+        const eligible = [];
+        for (let i = 0; i < bank.length; i++) {
+          if (diff === "S" && bank[i].diff !== "S") continue;
+          eligible.push(i);
+        }
+        const key = topic + "-" + diff;
+        /* find unseen among eligible */
+        let unseen = eligible.filter(function (i) {
+          return !seen[key].includes(i);
+        });
+        /* if fewer than 5 remain, reshuffle */
+        if (unseen.length < 5) {
+          seen[key] = [];
+          unseen = [...eligible];
+        }
+        const picked = shuffle(unseen).slice(0, 5);
+        picked.forEach(function (i) {
+          seen[key].push(i);
+        });
+        return picked.map(function (i) {
+          return bank[i];
+        });
+      }
+
+      function showScreen(name) {
+        ["home", "quiz", "results", "admin"].forEach((s) =>
+          document
+            .getElementById("screen-" + s)
+            .classList.toggle("hidden", s !== name),
+        );
+      }
+
+      /* ═══════════════════════════════════════════
+   QUIZ FLOW
+═══════════════════════════════════════════ */
+      function startQuiz(topic) {
+        currentTopic = topic;
+        currentDiff = selectedDiff;
+        score = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        currentIdx = 0;
+        currentBatch = pickBatch(topic, currentDiff);
+        showScreen("quiz");
+        renderQ();
+      }
+
+      function renderQ() {
+        const q = currentBatch[currentIdx];
+        const total = currentBatch.length;
+
+        /* progress */
+        document.getElementById("progress-fill").style.width =
+          (currentIdx / total) * 100 + "%";
+
+        /* topic pill */
+        const meta = TOPIC_META[currentTopic];
+        const pill = document.getElementById("topic-pill");
+        pill.textContent = meta.icon + " " + meta.label;
+        pill.className = "topic-pill " + meta.cls;
+
+        /* diff pill */
+        const dp = document.getElementById("diff-pill");
+        dp.textContent = currentDiff === "S" ? "Simple" : "Medium";
+        dp.className =
+          "diff-pill-quiz " + (currentDiff === "S" ? "simple" : "medium");
+
+        /* score */
+        document.getElementById("score-display").innerHTML =
+          "Score: <em>" + score + "</em>";
+
+        /* question */
+        document.getElementById("q-counter").textContent =
+          "Question " + (currentIdx + 1) + " of " + total;
+        document.getElementById("q-text").textContent = q.q;
+
+        /* options — shuffle option positions */
+        const letters = ["A", "B", "C", "D"];
+        const si = shuffle([0, 1, 2, 3]);
+        const grid = document.getElementById("opts-grid");
+        grid.innerHTML = "";
+        si.forEach(function (origIdx, pos) {
+          const btn = document.createElement("button");
+          btn.className = "opt";
+          btn.dataset.correct = origIdx === q.ans ? "true" : "false";
+          btn.innerHTML =
+            '<span class="opt-key">' +
+            letters[pos] +
+            "</span>" +
+            q.opts[origIdx];
+          btn.onclick = function () {
+            pick(btn, q);
+          };
+          grid.appendChild(btn);
+        });
+
+        document.getElementById("result-panel").classList.remove("show");
+        answered = false;
+      }
+
+      function pick(btn, q) {
+        if (answered) return;
+        answered = true;
+        const ok = btn.dataset.correct === "true";
+
+        document.querySelectorAll(".opt").forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.correct === "true") b.classList.add("correct");
+        });
+        if (!ok) btn.classList.add("wrong");
+
+        if (ok) {
+          correctCount++;
+          score++;
+        } else {
+          wrongCount++;
+        }
+
+        document.getElementById("score-display").innerHTML =
+          "Score: <em>" + score + "</em>";
+        showResult(ok, q);
+      }
+
+      function showResult(ok, q) {
+        const badge = document.getElementById("result-badge");
+        badge.textContent = ok ? "\u2713  Correct" : "\u2715  Incorrect";
+        badge.className = "result-badge " + (ok ? "correct" : "wrong");
+        document.getElementById("result-exp").textContent = q.exp;
+        document.getElementById("next-btn").textContent =
+          currentIdx >= currentBatch.length - 1
+            ? "See My Result \u2192"
+            : "Next Question \u2192";
+        document.getElementById("result-panel").classList.add("show");
+      }
+
+      function nextQuestion() {
+        currentIdx++;
+        if (currentIdx >= currentBatch.length) showResults();
+        else renderQ();
+      }
+
+      /* ═══════════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════════ */
+      function showResults() {
+        showScreen("results");
+        const total = currentBatch.length;
+        const pct = Math.round((correctCount / total) * 100);
+        const ratio = correctCount / total;
+        let trophy, rankTitle, rankSub;
+        if (ratio >= 0.8) {
+          trophy = "🏆";
+          rankTitle = "Outstanding!";
+          rankSub = "Your devotion and knowledge shine brightly.";
+        } else if (ratio >= 0.6) {
+          trophy = "🌟";
+          rankTitle = "Well Done!";
+          rankSub = "You know your sacred traditions well.";
+        } else if (ratio >= 0.4) {
+          trophy = "🪔";
+          rankTitle = "Good Effort!";
+          rankSub = "Keep learning — the path of knowledge is beautiful.";
+        } else {
+          trophy = "🙏";
+          rankTitle = "Keep Going!";
+          rankSub = "Every step brings you closer to the Divine.";
+        }
+
+        document.getElementById("trophy").textContent = trophy;
+        document.getElementById("rank-title").textContent = rankTitle;
+        document.getElementById("rank-sub").textContent = rankSub;
+        document.getElementById("score-num").textContent = score;
+        document.getElementById("score-of").textContent =
+          "out of " + total + " points";
+        document.getElementById("stat-correct").textContent = correctCount;
+        document.getElementById("stat-wrong").textContent = wrongCount;
+        document.getElementById("stat-pct").textContent = pct + "%";
+
+        /* reset form */
+        document.getElementById("inp-name").value = "";
+        document.getElementById("inp-email").value = "";
+        document.getElementById("submit-msg").textContent = "";
+        document.getElementById("submit-btn").disabled = false;
+      }
+
+      function playAgain() {
+        startQuiz(currentTopic);
+      }
+      function goHome() {
+        showScreen("home");
+      }
+
+      /* ═══════════════════════════════════════════
+   SUBMIT TO GOOGLE SHEET
+═══════════════════════════════════════════ */
+      /* ── Replace this URL after deploying the Apps Script web app ── */
+      const APPS_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbxvushV5dr7ULw_gx1-J8J5DlwDj4BzD7gI-7Edw7kEIqucI-0zDHbmUARglQsIgVXBJw/exec";
+
+      function submitResult() {
+        const name = document.getElementById("inp-name").value.trim();
+        const email = document.getElementById("inp-email").value.trim();
+        const msg = document.getElementById("submit-msg");
+
+        if (!name) {
+          msg.textContent = "Please enter your name.";
+          msg.className = "submit-msg err";
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.textContent = "Please enter a valid email address.";
+          msg.className = "submit-msg err";
+          return;
+        }
+
+        if (APPS_SCRIPT_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
+          msg.textContent =
+            "Score saved locally! (Google Sheet not configured yet)";
+          msg.className = "submit-msg ok";
+          document.getElementById("submit-btn").disabled = true;
+          return;
+        }
+
+        msg.textContent = "Submitting...";
+        msg.className = "submit-msg";
+        document.getElementById("submit-btn").disabled = true;
+
+        /* fetch with credentials:omit — prevents Google's /u/N/ account-switcher redirect */
+        var params = new URLSearchParams({
+          quiz: TOPIC_META[currentTopic].label,
+          name: name,
+          email: email,
+          score: score,
+          total: currentBatch.length,
+        });
+
+        fetch(APPS_SCRIPT_URL + "?" + params.toString(), {
+          method: "GET",
+          mode: "no-cors",
+          credentials: "omit",
+          redirect: "follow",
+        })
+          .then(function () {
+            msg.textContent = "Score submitted successfully!";
+            msg.className = "submit-msg ok";
+          })
+          .catch(function () {
+            msg.textContent = "Could not submit. Please try again.";
+            msg.className = "submit-msg err";
+            document.getElementById("submit-btn").disabled = false;
+          });
+      }
+
+      /* ═══════════════════════════════════════════
+   ADMIN VIEW — #admin
+═══════════════════════════════════════════ */
+      function renderAdmin() {
+        let html =
+          '<div class="section-label" style="justify-content:center">Admin — Full Question Bank</div>';
+        ["krishna", "ramayan", "balaji"].forEach(function (topic) {
+          const meta = TOPIC_META[topic];
+          html +=
+            "<h2>" +
+            meta.icon +
+            " " +
+            meta.label +
+            " (" +
+            BANKS[topic].length +
+            " questions)</h2>";
+          html +=
+            '<table class="admin-table"><thead><tr><th>#</th><th>Diff</th><th>Question</th><th>Answer</th><th>Explanation</th></tr></thead><tbody>';
+          BANKS[topic].forEach(function (q, i) {
+            const diffCls = q.diff === "S" ? "diff-s" : "diff-m";
+            html +=
+              "<tr>" +
+              "<td>" +
+              (i + 1) +
+              "</td>" +
+              '<td><span class="' +
+              diffCls +
+              '">' +
+              q.diff +
+              "</span></td>" +
+              "<td>" +
+              q.q +
+              "</td>" +
+              '<td class="answer">' +
+              q.opts[q.ans] +
+              "</td>" +
+              "<td>" +
+              q.exp +
+              "</td>" +
+              "</tr>";
+          });
+          html += "</tbody></table>";
+        });
+        document.getElementById("admin-content").innerHTML = html;
+      }
+
+      /* ═══════════════════════════════════════════
+   ROUTE ON HASH
+═══════════════════════════════════════════ */
+      function route() {
+        if (window.location.hash === "#admin") {
+          renderAdmin();
+          showScreen("admin");
+        } else {
+          showScreen("home");
+        }
+      }
+      window.addEventListener("hashchange", route);
+      route();
+    </script>
+  </body>
+</html>
